@@ -39,10 +39,38 @@ cp .env.example .env.local
 ### Development Commands
 ```bash
 npm run dev        # Start Vite dev server at http://localhost:5173
+npm test           # Run automated publishing & tool validation tests
 npm run typecheck  # Run TypeScript type checking
 npm run build      # Typecheck + production build into dist/
 npm run preview    # Preview production build at http://localhost:4173
 ```
+
+## Published Agent Foundation (MVP Profile 0.3)
+
+OpenAgent Atlas itself publishes a conforming static agentic site under `public/`:
+
+| Artifact | Path | Purpose |
+| :--- | :--- | :--- |
+| Site Manifest | `/agent-manifest.json` | Declares `event_planner`, `front_man`, router hints, peer policy (`closed`), linking exports, and local site actions. |
+| Network Definition | `/event_planner.network.json` | Resolved data-only Neuro SAN JSON graph with `event_planner_assistant`, `budget_estimator`, `timeline_builder`, and tool refs. |
+| Peer Link Map | `/links.json` | Version 1 publisher-owned peer-network link map for `event_planner`. |
+| Local Site Actions | `/site-actions.js` | ES module implementing `calculate_event_budget`, `generate_event_schedule`, and `generate_event_checklist`. |
+
+### Event Planning Agent Capabilities
+- **Network ID:** `event_planner` (front agent: `event_planner_assistant`)
+- **Event types:** `hackathon`, `workshop`, `conference`, `meetup`, `celebration`
+- **Validated tools:**
+  1. `calculate_event_budget` — itemized USD estimate (venue, catering, AV/logistics, decor, contingency buffer, cost per guest).
+  2. `generate_event_schedule` — time-blocked run-of-show schedule from a 24-hour `HH:MM` start time and duration.
+  3. `generate_event_checklist` — countdown preparation checklist scaled to days until the event.
+- **Honest boundaries:** Estimates are deterministic planning baselines, not vendor quotes; this agent does not book venues, send emails, or claim external agent calls.
+
+### Testing the Agent
+- **In the UI:** Open `/docs` (**Agent & Docs**) in the running app. Run sample queries directly in **Local Tools Mode** (no API key required) or toggle **BYOK Live LLM Mode** with any OpenAI-compatible router (such as `https://api.otari.ai/api/v1`). Visitor API keys stay strictly in browser memory.
+- **Automated validation:** Run `npm test` to verify manifest structure, resolved network integrity, `links.json`, and action tool validation/error handling.
+
+### Public Deployment
+Deploying to **Vercel** serves `public/*` at the HTTPS origin root while `vercel.json` attaches `Access-Control-Allow-Origin: *` headers to `/agent-manifest.json`, `/links.json`, `/*.network.json`, and `/site-actions.js` and excludes them from SPA fallback rewrites. A peer runtime resolves `<origin>/event_planner` by fetching `<origin>/agent-manifest.json`.
 
 ## Project Structure
 

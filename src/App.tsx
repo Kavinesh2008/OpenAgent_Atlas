@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { PageShell } from './components/layout/PageShell';
 import { HomePage } from './pages/HomePage';
+import { AgentDocsPage } from './pages/AgentDocsPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
 export function App() {
@@ -41,16 +42,7 @@ export function App() {
                 />
               }
             />
-            <Route
-              path="/docs"
-              element={
-                <PlaceholderPage
-                  title="Specification & Architecture Docs"
-                  description="Reference guide for OpenAgent Atlas architecture, self-publishing artifacts, and MVP Profile 0.3."
-                  plannedPhase="Phase 1 — Self-Publishing & Docs"
-                />
-              }
-            />
+            <Route path="/docs" element={<AgentDocsPage />} />
             <Route
               path="*"
               element={

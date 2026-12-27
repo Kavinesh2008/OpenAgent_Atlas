@@ -1,0 +1,78 @@
+{
+  "brand": "OpenAgent Atlas — Event Planning Agent",
+  "networks": [
+    {
+      "name": "event_planner",
+      "front_man": "event_planner_assistant",
+      "hocon": "./event_planner.network.json",
+      "description": "Plan structured events with itemized budget estimates, time-blocked schedules, and preparation checklists using validated local planning tools.",
+      "tags": [
+        "openagent-atlas",
+        "event-planning",
+        "mvp-profile-0.3"
+      ],
+      "sample_queries": [
+        "Estimate a standard budget for a 120-person tech hackathon.",
+        "Build a 6-hour workshop schedule starting at 09:30.",
+        "Create a preparation checklist for a conference in 21 days."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No external peer origins are enabled by default in this foundation release. Peer links added later require explicit visitor consent before contact."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "event_planner",
+    "front_man": "event_planner_assistant",
+    "available": false,
+    "reason": "This is a static browser-first bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6366f1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "event_planner",
+        "front_man": "event_planner_assistant",
+        "aliases": [
+          "event_planner",
+          "event_planner_assistant",
+          "openagent_atlas_event_planner"
+        ],
+        "url": "event_planner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "calculate_event_budget",
+      "generate_event_schedule",
+      "generate_event_checklist"
+    ]
+  }
+}

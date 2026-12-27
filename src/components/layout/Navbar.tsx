@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { to: '/directory', label: 'Directory' },
   { to: '/inspector', label: 'Inspector' },
   { to: '/lab', label: 'Multi-Agent Lab' },
-  { to: '/docs', label: 'Docs' },
+  { to: '/docs', label: 'Agent & Docs' },
 ] as const;
 
 export function Navbar() {

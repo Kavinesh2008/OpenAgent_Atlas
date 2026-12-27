@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(agent-manifest\\.json|links\\.json|.*\\.network\\.json)",
+      "source": "/(agent-manifest\\.json|links\\.json|.*\\.network\\.json|site-actions\\.js)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
@@ -10,6 +10,9 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!agent-manifest\\.json|links\\.json|.*\\.network\\.json|assets/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!agent-manifest\\.json|links\\.json|.*\\.network\\.json|site-actions\\.js|assets/).*)",
+      "destination": "/index.html"
+    }
   ]
 }
