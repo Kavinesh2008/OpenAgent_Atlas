@@ -72,6 +72,16 @@ OpenAgent Atlas itself publishes a conforming static agentic site under `public/
 ### Public Deployment
 Deploying to **Vercel** serves `public/*` at the HTTPS origin root while `vercel.json` attaches `Access-Control-Allow-Origin: *` headers to `/agent-manifest.json`, `/links.json`, `/*.network.json`, and `/site-actions.js` and excludes them from SPA fallback rewrites. A peer runtime resolves `<origin>/event_planner` by fetching `<origin>/agent-manifest.json`.
 
+## Agent Discovery & Registry (MVP Profile 0.3 §3.2)
+
+OpenAgent Atlas discovers independently published agentic sites directly in the browser on `/directory` (`src/services/discovery.ts` + `src/services/registry.ts`):
+
+- **Supported inputs:** Site base URL (`https://site.example/`), manifest URL (`https://site.example/agent-manifest.json`), peer-network URL (`https://site.example/network_name`), or direct `*.network.json` URL.
+- **Extracted fields:** Agent name/brand, network ID, `front_man`, description, advertised capabilities (internal agents, local site actions, MCP tool URLs, external peer references, tags, `sample_queries`), interface info (manifest/network/links URLs, `peer_policy`, `allowed_peers`, deployment mode, router hint, latency), and discovery timestamp.
+- **Separation of discovery vs. verification:** Discovered entries are stored in `localStorage` (`openagent_atlas_registry_v1`) with `verificationStatus: "unverified"`. Discovery never implies trust or full spec conformance.
+- **Error handling:** Enforces HTTPS (allowing loopback HTTP for local development), applies an `AbortController` timeout (`8000ms`), and reports typed error codes (`INVALID_URL`, `INSECURE_PROTOCOL`, `TIMEOUT`, `NETWORK_OR_CORS_ERROR`, `HTTP_ERROR`, `INVALID_JSON`, `MALFORMED_MANIFEST`, `NETWORK_NOT_FOUND`, `MALFORMED_NETWORK`). Untrusted descriptions are parsed strictly as data.
+- **Tested public peers:** Verified HTTP 200 + `Access-Control-Allow-Origin: *` against `https://montbaga.github.io/agent-customs/agent-manifest.json`, `https://shutdown-clerk.pages.dev/agent-manifest.json`, and `https://fintruth-peer.vercel.app/agent-manifest.json`.
+
 ## Project Structure
 
 ```text

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "self::event_planner",
+    "name": "OpenAgent Atlas — Event Planning Agent",
+    "networkName": "event_planner",
+    "frontMan": "event_planner_assistant",
+    "description": "OpenAgent Atlas's own published MVP Profile 0.3 agent for event budgeting, run-of-show schedules, and preparation checklists.",
+    "manifestUrl": "/agent-manifest.json",
+    "networkUrl": "/event_planner.network.json",
+    "source": "seed",
+    "tags": ["openagent-atlas", "event-planning", "self-published"]
+  },
+  {
+    "id": "https://montbaga.github.io/agent-customs::agent_customs",
+    "name": "Agent Customs",
+    "networkName": "agent_customs",
+    "frontMan": "customs_officer",
+    "description": "Independently hosted Open Agentic Web site that inspects partner agent responses for safety and prompt-injection risks.",
+    "manifestUrl": "https://montbaga.github.io/agent-customs/agent-manifest.json",
+    "networkUrl": "https://montbaga.github.io/agent-customs/agent_customs.network.json",
+    "source": "seed",
+    "tags": ["security", "independent", "public-peer"]
+  },
+  {
+    "id": "https://shutdown-clerk.pages.dev::shutdown_clerk",
+    "name": "Shutdown Clerk",
+    "networkName": "shutdown_clerk",
+    "frontMan": "shutdown_clerk",
+    "description": "Independently hosted site that checks public GitHub repositories for vendor shutdowns and breaking releases.",
+    "manifestUrl": "https://shutdown-clerk.pages.dev/agent-manifest.json",
+    "networkUrl": "https://shutdown-clerk.pages.dev/shutdown_clerk.network.json",
+    "source": "seed",
+    "tags": ["developer-tools", "independent", "public-peer"]
+  },
+  {
+    "id": "https://fintruth-peer.vercel.app::fintruth_peer",
+    "name": "FinTruth Peer",
+    "networkName": "fintruth_peer",
+    "frontMan": "fintruth_peer",
+    "description": "Independent public verification node for financial and macro claims hosted on Vercel.",
+    "manifestUrl": "https://fintruth-peer.vercel.app/agent-manifest.json",
+    "networkUrl": "https://fintruth-peer.vercel.app/fintruth_peer.network.json",
+    "source": "seed",
+    "tags": ["verification", "finance", "independent", "public-peer"]
+  }
+]

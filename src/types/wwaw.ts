@@ -157,3 +157,82 @@ export interface DirectoryAgentEntry {
   description: string;
   source: 'seed' | 'user';
 }
+
+export type DiscoveryErrorCode =
+  | 'INVALID_URL'
+  | 'INSECURE_PROTOCOL'
+  | 'TIMEOUT'
+  | 'NETWORK_OR_CORS_ERROR'
+  | 'HTTP_ERROR'
+  | 'INVALID_JSON'
+  | 'MALFORMED_MANIFEST'
+  | 'NETWORK_NOT_FOUND'
+  | 'MALFORMED_NETWORK';
+
+export type DiscoveryStatus = 'seed' | 'discovered' | 'unavailable' | 'error';
+
+export type VerificationStatus = 'unverified' | 'pending' | 'passed' | 'warning' | 'failed';
+
+export interface AgentCapabilities {
+  internalAgents: string[];
+  localActions: string[];
+  mcpTools: string[];
+  externalPeers: string[];
+  sampleQueries: string[];
+  tags: string[];
+}
+
+export interface AgentInterfaceInfo {
+  siteBaseUrl: string;
+  manifestUrl: string;
+  networkUrl: string;
+  linksUrl: string | null;
+  deploymentMode: string | null;
+  routerBaseUrl: string | null;
+  peerPolicyMode: string | null;
+  allowedPeers: string[];
+  agentMcpAvailable: boolean;
+  responseTimeMs: number;
+}
+
+/**
+ * Discovered agent record stored in the client-side registry.
+ * Discovery data is intentionally kept separate from verification results.
+ */
+export interface DiscoveredAgentRecord {
+  id: string;
+  name: string;
+  networkName: string;
+  frontMan: string;
+  description: string;
+  manifestUrl: string;
+  networkUrl: string;
+  source: 'seed' | 'user';
+  discoveryStatus: DiscoveryStatus;
+  discoveredAt: string;
+  capabilities: AgentCapabilities;
+  interfaceInfo: AgentInterfaceInfo | null;
+  networkIssues: string[];
+  lastError?: string;
+  rawManifest?: AgentManifest;
+  /** Always starts as 'unverified'; discovery does NOT establish trust or conformance. */
+  verificationStatus: VerificationStatus;
+}
+
+export interface NormalizedDiscoveryTarget {
+  inputUrl: string;
+  siteBaseUrl: string;
+  manifestUrl: string;
+  requestedNetworkName: string | null;
+  directNetworkUrl: string | null;
+}
+
+export interface DiscoveryResult {
+  ok: boolean;
+  record?: DiscoveredAgentRecord;
+  error?: {
+    code: DiscoveryErrorCode;
+    message: string;
+    detail?: string;
+  };
+}

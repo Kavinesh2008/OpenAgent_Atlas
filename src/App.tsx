@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { PageShell } from './components/layout/PageShell';
 import { HomePage } from './pages/HomePage';
+import { DirectoryPage } from './pages/DirectoryPage';
 import { AgentDocsPage } from './pages/AgentDocsPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
@@ -12,16 +13,7 @@ export function App() {
         <PageShell>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route
-              path="/directory"
-              element={
-                <PlaceholderPage
-                  title="Agent Directory"
-                  description="Curated and user-added public agentic websites conforming to the Worldwide Agentic Web specification."
-                  plannedPhase="Phase 2 — Discovery & Validator"
-                />
-              }
-            />
+            <Route path="/directory" element={<DirectoryPage />} />
             <Route
               path="/inspector"
               element={
