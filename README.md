@@ -82,6 +82,21 @@ OpenAgent Atlas discovers independently published agentic sites directly in the 
 - **Error handling:** Enforces HTTPS (allowing loopback HTTP for local development), applies an `AbortController` timeout (`8000ms`), and reports typed error codes (`INVALID_URL`, `INSECURE_PROTOCOL`, `TIMEOUT`, `NETWORK_OR_CORS_ERROR`, `HTTP_ERROR`, `INVALID_JSON`, `MALFORMED_MANIFEST`, `NETWORK_NOT_FOUND`, `MALFORMED_NETWORK`). Untrusted descriptions are parsed strictly as data.
 - **Tested public peers:** Verified HTTP 200 + `Access-Control-Allow-Origin: *` against `https://montbaga.github.io/agent-customs/agent-manifest.json`, `https://shutdown-clerk.pages.dev/agent-manifest.json`, and `https://fintruth-peer.vercel.app/agent-manifest.json`.
 
+## Agent Verification System (MVP Profile 0.3)
+
+OpenAgent Atlas includes a complete browser-native technical verification dashboard at `/inspector` (`src/services/verification.ts`, `src/services/verificationStore.ts`, `src/pages/InspectorPage.tsx`).
+
+- **Four separate verification dimensions:**
+  1. **Description Validity** — validates `agent-manifest.json` (`networks`, `name`, `front_man`, `hocon`, `brand`, `llm_router`, `peer_policy`, `allowed_peers`) and resolved data-only network JSON (no `${...}` substitutions or `include` directives, unique tool names, `front_man` existence, valid tool/MCP/peer refs, `max_steps` bounds).
+  2. **Endpoint Availability** — probes `agent-manifest.json`, network JSON, optional `links.json`, and declared `site-actions.js` with `AbortController` timeouts (`8000ms`), capturing HTTP status, latency, `content-type`, CORS header exposure, and JSON/JS format validity.
+  3. **Interface Compatibility** — checks `actions.agentTools` ↔ network toolbox alignment, `peer_policy` ↔ `allowed_peers` consistency, `linking.exports` alignment, and `Access-Control-Allow-Origin` visibility.
+  4. **Safe Capability Tests** — executes non-destructive read-only tests against same-origin `site-actions.js` handlers only. Cross-origin remote actions, MCP servers, and peer networks are honestly marked `untested` (never auto-executed without visitor consent).
+- **Status labels:** `Validated`, `Partially validated`, `Unavailable`, `Invalid`, `Not tested`.
+- **Scoring formula:** `Dimension score = round((passed / (passed + warnings + failed)) * 100)` (excluding `untested`). `Overall score = average of scored dimensions`.
+- **Security protections:** `validateSafeVerificationUrl()` enforces SSRF protections blocking cloud metadata hosts (`169.254.169.254`, `metadata.google.internal`), private IPv4 ranges (`10.x`, `172.16–31.x`, `192.168.x`), non-HTTP(S) schemes, non-loopback HTTP, and loopback hosts outside local dev.
+- **Identity disclaimer:** Technical validation is strictly distinct from cryptographic identity verification or publisher trust.
+- **Persistence:** Verification reports are saved separately in `localStorage` under `openagent_atlas_verifications_v1` so discovery never implies verification.
+
 ## Project Structure
 
 ```text
