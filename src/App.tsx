@@ -3,6 +3,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { PageShell } from './components/layout/PageShell';
 import { HomePage } from './pages/HomePage';
 import { DirectoryPage } from './pages/DirectoryPage';
+import { CapabilitiesPage } from './pages/CapabilitiesPage';
 import { AgentDocsPage } from './pages/AgentDocsPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
@@ -14,6 +15,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/directory" element={<DirectoryPage />} />
+            <Route path="/capabilities" element={<CapabilitiesPage />} />
             <Route
               path="/inspector"
               element={

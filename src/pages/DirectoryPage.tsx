@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   CheckCircle2,
@@ -273,6 +274,13 @@ export function DirectoryPage() {
                   Discovery parses untrusted public JSON strictly as data and does not imply trust
                   or full spec conformance.
                 </div>
+
+                <Link
+                  to={`/capabilities?agent=${encodeURIComponent(selectedAgent.id)}`}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400"
+                >
+                  Explore Capabilities
+                </Link>
 
                 <dl className="space-y-2 text-xs">
                   <div className="flex justify-between gap-2">
