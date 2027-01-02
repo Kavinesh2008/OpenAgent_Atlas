@@ -4,6 +4,7 @@ import { PageShell } from './components/layout/PageShell';
 import { HomePage } from './pages/HomePage';
 import { DirectoryPage } from './pages/DirectoryPage';
 import { CapabilitiesPage } from './pages/CapabilitiesPage';
+import { InspectorPage } from './pages/InspectorPage';
 import { AgentDocsPage } from './pages/AgentDocsPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
@@ -16,16 +17,7 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/directory" element={<DirectoryPage />} />
             <Route path="/capabilities" element={<CapabilitiesPage />} />
-            <Route
-              path="/inspector"
-              element={
-                <PlaceholderPage
-                  title="Manifest & Network Inspector"
-                  description="Live URL fetching, CORS diagnostics, JSON inspection, and MVP Profile 0.3 conformance validation."
-                  plannedPhase="Phase 2 — Discovery & Validator"
-                />
-              }
-            />
+            <Route path="/inspector" element={<InspectorPage />} />
             <Route
               path="/lab"
               element={

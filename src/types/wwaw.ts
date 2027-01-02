@@ -267,3 +267,84 @@ export interface DiscoveryResult {
     detail?: string;
   };
 }
+
+export type VerificationLabel =
+  | 'Validated'
+  | 'Partially validated'
+  | 'Unavailable'
+  | 'Invalid'
+  | 'Not tested';
+
+export type CheckStatus = 'pass' | 'warn' | 'fail' | 'not_tested';
+
+export type CheckSeverity = 'error' | 'warning' | 'info';
+
+export type VerificationDimensionKey = 'description' | 'endpoint' | 'interface' | 'capability';
+
+export interface VerificationCheckResult {
+  id: string;
+  category: VerificationDimensionKey;
+  field: string;
+  status: CheckStatus;
+  severity: CheckSeverity;
+  message: string;
+  suggestion?: string;
+}
+
+export interface EndpointHealthResult {
+  url: string;
+  label: string;
+  reachable: boolean;
+  statusCode: number | null;
+  responseTimeMs: number | null;
+  contentType: string | null;
+  corsHeader: string | null;
+  validFormat: boolean;
+  error?: string;
+  checkedAt: string;
+}
+
+export interface CapabilityTestResult {
+  capabilityName: string;
+  kind: CapabilityKind;
+  status: 'passed' | 'failed' | 'untested' | 'unsupported';
+  message: string;
+  testedAt: string;
+  inputUsed?: Record<string, unknown>;
+  responseSummary?: string;
+}
+
+export interface VerificationDimensionSummary {
+  key: VerificationDimensionKey;
+  label: string;
+  status: VerificationLabel;
+  passed: number;
+  warnings: number;
+  failed: number;
+  untested: number;
+  score: number | null;
+}
+
+export interface VerificationReport {
+  id: string;
+  targetUrl: string;
+  agentName: string;
+  networkName: string | null;
+  frontMan: string | null;
+  description: string;
+  overallStatus: VerificationLabel;
+  overallScore: number | null;
+  scoringFormula: string;
+  identityNotice: string;
+  checkedAt: string;
+  lastSuccessfulCheckAt: string | null;
+  descriptionChecks: VerificationCheckResult[];
+  endpointChecks: EndpointHealthResult[];
+  interfaceChecks: VerificationCheckResult[];
+  capabilityTests: CapabilityTestResult[];
+  dimensions: VerificationDimensionSummary[];
+  rawManifest?: AgentManifest;
+  rawNetwork?: AgentNetworkDefinition;
+  ssrfBlocked?: boolean;
+  errorMessage?: string;
+}

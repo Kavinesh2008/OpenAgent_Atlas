@@ -20,8 +20,8 @@ import type {
   DiscoveryResult,
   NormalizedDiscoveryTarget,
 } from '../types/wwaw';
-import { validateNetworkDefinition } from './wwawRuntime';
-import { extractCapabilityDetails } from './capabilities';
+import { validateNetworkDefinition } from './wwawRuntime.ts';
+import { extractCapabilityDetails } from './capabilities.ts';
 
 const DEFAULT_TIMEOUT_MS = 8000;
 

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ExternalLink, Info, ShieldAlert, X } from 'lucide-react';
 import type { DiscoveredAgentRecord, ExtractedCapability } from '../../types/wwaw';
 
@@ -291,6 +292,12 @@ export function CapabilityDetailPanel({
             network.json
             <ExternalLink className="h-3 w-3" />
           </a>
+          <Link
+            to={`/inspector?url=${encodeURIComponent(agent.manifestUrl)}`}
+            className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+          >
+            Run Verification
+          </Link>
         </div>
       </div>
     </div>

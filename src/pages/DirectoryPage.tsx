@@ -275,12 +275,20 @@ export function DirectoryPage() {
                   or full spec conformance.
                 </div>
 
-                <Link
-                  to={`/capabilities?agent=${encodeURIComponent(selectedAgent.id)}`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400"
-                >
-                  Explore Capabilities
-                </Link>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    to={`/capabilities?agent=${encodeURIComponent(selectedAgent.id)}`}
+                    className="inline-flex items-center justify-center rounded-xl bg-indigo-500 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400"
+                  >
+                    Capabilities
+                  </Link>
+                  <Link
+                    to={`/inspector?url=${encodeURIComponent(selectedAgent.manifestUrl)}`}
+                    className="inline-flex items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+                  >
+                    Verify Agent
+                  </Link>
+                </div>
 
                 <dl className="space-y-2 text-xs">
                   <div className="flex justify-between gap-2">
