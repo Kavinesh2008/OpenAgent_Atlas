@@ -5,8 +5,9 @@ import { APP_CONFIG } from '../../config/env';
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/directory', label: 'Directory' },
+  { to: '/capabilities', label: 'Capabilities' },
   { to: '/inspector', label: 'Inspector' },
-  { to: '/lab', label: 'Multi-Agent Lab' },
+  { to: '/lab', label: 'Lab' },
   { to: '/docs', label: 'Agent & Docs' },
 ] as const;
 
@@ -26,7 +27,10 @@ export function Navbar() {
           </div>
         </NavLink>
 
-        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
+        <nav
+          aria-label="Primary"
+          className="flex max-w-[65vw] items-center gap-1 overflow-x-auto sm:max-w-none sm:gap-2"
+        >
           {NAV_ITEMS.map(({ to, label }) => (
             <NavLink
               key={to}

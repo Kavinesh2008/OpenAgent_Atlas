@@ -173,6 +173,35 @@ export type DiscoveryStatus = 'seed' | 'discovered' | 'unavailable' | 'error';
 
 export type VerificationStatus = 'unverified' | 'pending' | 'passed' | 'warning' | 'failed';
 
+export type CapabilityKind = 'agent' | 'site_action' | 'mcp_tool' | 'peer_network';
+
+export interface CapabilityParameterSummary {
+  name: string;
+  type: string;
+  required: boolean;
+  description?: string;
+  enumValues?: string[];
+  minimum?: number;
+  maximum?: number;
+}
+
+export interface ExtractedCapability {
+  id: string;
+  name: string;
+  kind: CapabilityKind;
+  category: string;
+  description: string;
+  isFrontMan?: boolean;
+  operations: string[];
+  inputParameters: CapabilityParameterSummary[];
+  requiredInputs: string[];
+  inputSchema?: Record<string, unknown>;
+  outputInfo: string;
+  interfaceType: string;
+  endpoint?: string;
+  metadata: Record<string, string | number | boolean>;
+}
+
 export interface AgentCapabilities {
   internalAgents: string[];
   localActions: string[];
@@ -180,6 +209,7 @@ export interface AgentCapabilities {
   externalPeers: string[];
   sampleQueries: string[];
   tags: string[];
+  detailed?: ExtractedCapability[];
 }
 
 export interface AgentInterfaceInfo {
@@ -215,6 +245,7 @@ export interface DiscoveredAgentRecord {
   networkIssues: string[];
   lastError?: string;
   rawManifest?: AgentManifest;
+  rawNetwork?: AgentNetworkDefinition;
   /** Always starts as 'unverified'; discovery does NOT establish trust or conformance. */
   verificationStatus: VerificationStatus;
 }

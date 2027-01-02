@@ -21,6 +21,7 @@ import type {
   NormalizedDiscoveryTarget,
 } from '../types/wwaw';
 import { validateNetworkDefinition } from './wwawRuntime';
+import { extractCapabilityDetails } from './capabilities';
 
 const DEFAULT_TIMEOUT_MS = 8000;
 
@@ -228,6 +229,7 @@ function extractCapabilities(
         ? network.metadata.sample_queries
         : [],
     tags: Array.isArray(networkEntry.tags) ? networkEntry.tags : [],
+    detailed: extractCapabilityDetails(manifest, networkEntry, network),
   };
 }
 
@@ -359,6 +361,7 @@ export async function discoverAgent(
     },
     networkIssues,
     rawManifest: manifest,
+    rawNetwork: network,
     verificationStatus: 'unverified',
   };
 
